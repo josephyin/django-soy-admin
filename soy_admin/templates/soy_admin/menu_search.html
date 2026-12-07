@@ -1,0 +1,12 @@
+{% load i18n %}
+<dialog id="soy-menu-search" aria-labelledby="soy-search-label">
+  <div class="soy-search-field">
+    {% include 'soy_admin/icon.html' with name='search' %}
+    <label id="soy-search-label" class="visually-hidden" for="soy-search-input">{% translate 'Search menus' %}</label>
+    <input id="soy-search-input" type="search" role="combobox" aria-autocomplete="list" aria-controls="soy-search-results" aria-expanded="true" placeholder="{% translate 'Search menus' %}" autocomplete="off" autofocus>
+    <form method="dialog"><button type="submit" class="soy-icon-button" aria-label="{% translate 'Close' %}" title="{% translate 'Close' %}">×</button></form>
+  </div>
+  <div id="soy-search-results" role="listbox" aria-labelledby="soy-search-label"></div>
+  <p class="soy-search-empty" role="status" hidden>{% translate 'No matching menus' %}</p>
+  <div class="soy-search-help"><span><kbd>↑</kbd><kbd>↓</kbd> {% translate 'Select' %}</span><span><kbd>↵</kbd> {% translate 'Open' %}</span><span><kbd>Esc</kbd> {% translate 'Close' %}</span></div>
+</dialog>

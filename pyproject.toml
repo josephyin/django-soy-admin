@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "django-soy-admin"
+version = "0.5.0"
+description = "A Soybean-inspired, server-rendered theme for Django administration"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "LICENSE-Django", "soy_admin/static/soy_admin/third-party-licenses.txt"]
+requires-python = ">=3.12"
+dependencies = ["Django>=6.1,<6.2"]
+
+[project.urls]
+Source = "https://github.com/josephyin/django-soy-admin"
+Issues = "https://github.com/josephyin/django-soy-admin/issues"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+include = ["soy_admin*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+soy_admin = ["templates/*/*.html", "static/soy_admin/*", "locale/*/LC_MESSAGES/*.po", "locale/*/LC_MESSAGES/*.mo"]

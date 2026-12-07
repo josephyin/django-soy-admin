@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Django field integration</title>
+<link rel="stylesheet" href="../soy_admin/static/soy_admin/controls.css">
+<link rel="stylesheet" href="../soy_admin/static/soy_admin/official.css">
+<script>
+// Preferred zh-Hans formats returned by the Django admin JavaScript catalog.
+window.get_format = key => ({ DATE_INPUT_FORMATS: ['%Y/%m/%d'], TIME_INPUT_FORMATS: ['%H:%M'] })[key];
+</script>
+<script defer src="../soy_admin/static/soy_admin/naive-controls.js"></script>
+<body class="soy-admin">
+<form id="fixture">
+  <label>Search<input type="search" id="search" name="search" maxlength="9"></label>
+  <label>Document<textarea id="notes" name="notes"></textarea></label>
+  <label>Password<input id="password" type="password" name="password" autocomplete="current-password"></label>
+  <label>Decimal<input id="decimal" type="number" name="decimal" step="any"></label>
+  <label>Count<input id="integer" type="number" name="count" min="1" max="9" value="3"></label>
+  <label>Date<input id="date" type="date" name="date"></label>
+  <label>Created at<input id="created" type="datetime-local" step="any" name="created"></label>
+  <label for="day">Published date</label>
+  <input id="day" class="vDateField" name="published_0" value="2024/02/29">
+  <span class="datetimeshortcuts">Today</span>
+  <label for="time">Published time</label>
+  <input id="time" class="vTimeField" name="published_1" value="23:59">
+  <span class="datetimeshortcuts">Now</span>
+  <label><input id="enabled" type="checkbox" name="enabled">Enabled</label>
+  <label><input id="first" type="radio" name="choice" value="a" checked>First</label>
+  <label><input id="second" type="radio" name="choice" value="b">Second</label>
+  <label>Archive<input id="archive" type="file" name="archive"></label>
+</form>
+<output id="result">running</output>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    const el = id => document.getElementById(id);
+    const host = id => el(id).previousElementSibling;
+    const input = id => host(id).querySelector('input, textarea');
+    const settle = () => new Promise(resolve => setTimeout(resolve, 0));
+    const form = el('fixture');
+    const data = () => new FormData(form);
+    function check(value, condition) { if (!value) throw Error(condition); }
+    async function fill(id, value) {
+        const control = input(id);
+        control.focus();
+        control.value = value;
+        control.dispatchEvent(new Event('input', { bubbles: true }));
+        await settle();
+    }
+
+    try {
+        await settle();
+        await fill('search', '汉字');
+        check(data().get('search') === '汉字' && input('search').maxLength === 9, 'search value and maxlength');
+        await fill('notes', 'a\nb');
+        check(data().get('notes') === 'a\nb', 'multiline value');
+        check(input('password').type === 'password' && input('password').autocomplete === 'current-password', 'password');
+        await fill('decimal', '123456789012345678.123456789');
+        input('decimal').blur();
+        check(data().get('decimal') === '123456789012345678.123456789', 'decimal precision');
+        await fill('integer', '0007');
+        input('integer').blur();
+        await settle();
+        check(data().get('count') === '0007' && input('integer').value === '0007', 'raw number');
+        await fill('integer', '19');
+        input('integer').blur();
+        await settle();
+        check(data().get('count') === '19' && el('integer').validity.rangeOverflow, 'range validation');
+        await fill('integer', '4');
+        host('integer').querySelectorAll('button')[1].click();
+        await settle();
+        check(data().get('count') === '5', 'number increment');
+        await fill('date', '2027-01-31');
+        await fill('created', '2027-01-31 02:04:09');
+        check(data().get('date') === '2027-01-31' && data().get('created') === '2027-01-31T02:04:09', 'local dates');
+        check(host('day').querySelector('.n-date-picker') && host('time').querySelector('.n-time-picker'), 'Django split pickers');
+        check(getComputedStyle(el('time').nextElementSibling).display === 'none', 'stock shortcuts hidden');
+        await fill('day', '2027/01/31');
+        await fill('time', '09:42');
+        check(data().get('published_0') === '2027/01/31' && data().get('published_1') === '09:42', 'localized split values');
+        await fill('time', 'wrong');
+        input('time').blur();
+        await settle();
+        check(data().get('published_1') === 'wrong' && input('time').value === 'wrong', 'invalid bound time preserved');
+
+        const checkbox = host('enabled').querySelector('[role=checkbox]');
+        checkbox.click();
+        check(el('enabled').checked, 'checkbox click inside a label');
+        el('enabled').closest('label').click();
+        check(!el('enabled').checked, 'wrapped label click');
+        await settle();
+        checkbox.dispatchEvent(new KeyboardEvent('keyup', { key: ' ', bubbles: true, cancelable: true }));
+        check(el('enabled').checked, 'keyboard checkbox');
+
+        input('second').click();
+        await settle();
+        check(!input('first').checked && data().getAll('choice').join() === 'b', 'radio group submission');
+        input('second').dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true, cancelable: true }));
+        await settle();
+        check(el('first').checked && document.activeElement === input('first'), 'radio arrow navigation');
+
+        const transfer = new DataTransfer();
+        transfer.items.add(new File(['payload'], 'sample.zip'));
+        input('archive').files = transfer.files;
+        input('archive').dispatchEvent(new Event('change', { bubbles: true }));
+        await settle();
+        check(el('archive').files[0]?.name === 'sample.zip' && await data().get('archive').text() === 'payload', 'multipart upload');
+        host('archive').querySelector('.n-upload-file button').click();
+        await settle();
+        check(el('archive').files.length === 0, 'remove upload');
+
+        form.reset();
+        await settle();
+        await settle();
+        check(!input('notes').value && input('integer').value === '3' && checkbox.getAttribute('aria-checked') === 'false', 'reset');
+        el('result').textContent = 'PASS';
+    } catch (error) {
+        el('result').textContent = 'FAIL ' + error.message;
+        console.error(error);
+    }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{% extends "admin/change_list.html" %}
+{% load admin_list i18n static %}
+
+{% block extrahead %}
+  {{ block.super }}
+  <script defer src="{% static 'soy_admin/list_filters.js' %}" {% csp_nonce_attr %}></script>
+{% endblock %}
+
+{% block filters %}
+  {% if cl.search_fields or cl.has_filters %}
+    <div class="soy-query-panel">
+      {% if cl.has_filters %}
+        <div class="soy-query-heading">
+          <h2 id="changelist-filter-header">{% translate 'Filter' %}</h2>
+          {% if cl.is_facets_optional or cl.has_active_filters %}
+            <div id="changelist-filter-extra-actions">
+              {% if cl.is_facets_optional %}
+                {% if cl.add_facets %}<a href="{{ cl.remove_facet_link }}">{% translate 'Hide counts' %}</a>
+                {% else %}<a href="{{ cl.add_facet_link }}">{% translate 'Show counts' %}</a>{% endif %}
+              {% endif %}
+              {% if cl.has_active_filters %}<a href="{{ cl.clear_all_filters_qs }}">{% translate 'Clear all filters' %}</a>{% endif %}
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+      {% search_form cl %}
+      {% if cl.has_filters %}
+        <search id="changelist-filter" aria-labelledby="changelist-filter-header">
+          <div class="soy-filter-fields">
+            {% for spec in cl.filter_specs %}{% admin_list_filter cl spec %}{% endfor %}
+          </div>
+        </search>
+      {% endif %}
+    </div>
+  {% endif %}
+{% endblock %}
+
+{% block search %}{% endblock %}
+
+{% block result_list %}
+  {{ block.super }}
+  {% if not cl.result_count %}
+    <div class="soy-empty-results">{% include 'soy_admin/icon.html' with name='list' %}{% translate 'No results found.' %}</div>
+  {% endif %}
+{% endblock %}

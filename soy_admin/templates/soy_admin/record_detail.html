@@ -1,0 +1,13 @@
+{% load i18n %}
+<div data-soy-record-detail data-action="{% if has_change_permission %}{% translate 'Change' %}{% else %}{% translate 'Open full page' %}{% endif %}">
+  {% for heading, values in preview_groups %}
+    <section>
+      {% if heading %}<h3>{{ heading }}</h3>{% endif %}
+      <dl>
+        {% for label, value, wide in values %}
+          <div{% if wide %} class="soy-record-wide"{% endif %}><dt>{{ label|capfirst }}</dt><dd>{{ value }}</dd></div>
+        {% endfor %}
+      </dl>
+    </section>
+  {% endfor %}
+</div>

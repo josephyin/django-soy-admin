@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Django select integration</title>
+<link rel="stylesheet" href="../soy_admin/static/soy_admin/controls.css">
+<script defer src="../soy_admin/static/soy_admin/naive-controls.js"></script>
+<body class="soy-admin">
+<main id="content">
+  <form id="fixture">
+    <label for="state">State</label>
+    <select id="state" name="state">
+      <option value="">All</option>
+      <optgroup label="Enabled"><option value="a">Active</option><option value="a">Duplicate</option></optgroup>
+      <optgroup label="Unavailable" disabled><option value="b">Blocked</option></optgroup>
+    </select>
+    <label for="excluded">Exclude</label>
+    <select id="excluded" name="excluded_statuses" multiple>
+      <option value="FAILED" selected>Failed</option><option value="EXPIRED">Expired</option>
+    </select>
+    <label for="lookup">User UUID</label>
+    <input id="lookup" name="user_uuid" list="users" maxlength="30">
+    <datalist id="users"></datalist>
+    <details class="soy-filter-picker"><summary><span class="soy-filter-label">Type</span></summary>
+      <ul><li><a href="#all" aria-current="true">All rows</a></li><li><a href="#paid">Paid rows</a></li></ul>
+    </details>
+    <select class="selectfilter" name="owned-by-django"><option>Custom widget</option></select>
+  </form>
+  <select id="external" form="fixture" name="size"><option>10</option><option>20</option></select>
+</main>
+<output id="result">running</output>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    const result = document.querySelector('#result');
+    const find = selector => document.querySelector(selector);
+    const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+    async function until(check, description) {
+        for (let i = 0; i < 100; i++) {
+            if (check()) return;
+            await delay(25);
+        }
+        throw Error(description);
+    }
+    function check(value, description) {
+        if (!value) throw Error(description);
+    }
+    async function pick(id, label) {
+        const control = find(id).previousElementSibling;
+        const menuId = control.querySelector('[role=combobox]').getAttribute('aria-controls');
+        control.querySelector('.n-base-selection').click();
+        await until(() => document.getElementById(menuId)?.textContent.includes(label), 'menu ' + label);
+        const option = [...document.getElementById(menuId).querySelectorAll('[role=option]')]
+            .find(el => el.textContent.trim() === label);
+        check(option, 'missing option ' + label);
+        option.click();
+        await delay(260);
+    }
+    try {
+        await until(() => find('#state').previousElementSibling?.querySelector('[role=combobox]'), 'missing NSelect');
+        const events = [];
+        const state = find('#state');
+        state.addEventListener('input', () => events.push('input'));
+        state.addEventListener('change', () => events.push('change'));
+        await pick('#state', 'Duplicate');
+        check(state.selectedIndex === 2 && state.value === 'a', 'duplicate submitted values');
+        check(events.join() === 'input,change', 'native event order');
+        const form = find('#fixture');
+        const selection = state.previousElementSibling.querySelector('.n-base-selection');
+        selection.dispatchEvent(new MouseEvent('mouseenter'));
+        await until(() => selection.querySelector('.n-base-clear__clear'), 'clearable single');
+        selection.querySelector('.n-base-clear__clear').click();
+        check(state.selectedIndex === 0 && new FormData(form).get('state') === '', 'clear restores empty option');
+        check(events.join() === 'input,change,input,change', 'clear notification order');
+        await pick('#excluded', 'Expired');
+        check(new FormData(form).getAll('excluded_statuses').join() === 'FAILED,EXPIRED', 'repeated form values');
+        document.body.click();
+        await delay(260);
+        await pick('#external', '20');
+        check(new FormData(form).get('size') === '20', 'external form association');
+        form.reset();
+        await until(() => state.previousElementSibling.textContent.includes('All'), 'form reset');
+        const related = find('#excluded');
+        related.add(new Option('From related-object popup', 'NEW', true, true));
+        await until(() => related.previousElementSibling.textContent.includes('From related-object popup'), 'related popup option');
+        check(new FormData(form).getAll('excluded_statuses').join() === 'FAILED,NEW', 'popup selection submitted');
+        check(!find('.selectfilter').classList.contains('soy-native-source'), 'Django specialist widget');
+
+        const remote = find('#lookup').previousElementSibling.querySelector('.n-auto-complete input');
+        check(remote, 'missing NAutoComplete');
+        remote.focus();
+        remote.value = 'abc';
+        remote.dispatchEvent(new Event('input', {bubbles: true}));
+        check(new FormData(form).get('user_uuid') === 'abc', 'free entry');
+        find('#users').append(new Option('ABC customer', 'abc-uuid'));
+        await until(() => find('.n-auto-complete-menu')?.textContent.includes('ABC customer'), 'async lookup menu');
+        check(remote.getAttribute('aria-expanded') === 'true', 'lookup accessibility state');
+        remote.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+        await until(() => remote.getAttribute('aria-expanded') === 'false', 'Escape closes lookup');
+        remote.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+        await until(() => remote.getAttribute('aria-expanded') === 'true', 'ArrowDown reopens lookup');
+        find('.n-auto-complete-menu .n-base-select-option').click();
+        await until(() => find('#lookup').value === 'abc-uuid', 'UUID suggestion committed');
+        remote.blur();
+        await delay(260);
+        await pick('.soy-filter-picker', 'Paid rows');
+        check(location.hash === '#paid', 'filter link followed');
+        result.textContent = 'PASS';
+    } catch (error) {
+        result.textContent = 'FAIL ' + error.message;
+        console.error(error);
+    }
+});
+</script>
+</body>
+</html>

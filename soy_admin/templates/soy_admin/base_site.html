@@ -1,0 +1,108 @@
+{% extends "admin/base.html" %}
+{% load i18n static soy_navigation %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+{% block bodyclass %}{{ block.super }} soy-admin{% endblock %}
+{% block responsive %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'soy_admin/theme.css' %}" {% csp_nonce_attr %}>
+  <link rel="stylesheet" href="{% static 'soy_admin/controls.css' %}" {% csp_nonce_attr %}>
+  <link rel="stylesheet" href="{% static 'soy_admin/official.css' %}" {% csp_nonce_attr %}>
+  <link rel="stylesheet" href="{% static 'soy_admin/dialog_cards.css' %}" {% csp_nonce_attr %}>
+  <link rel="stylesheet" href="{% static 'soy_admin/official-actions.css' %}" {% csp_nonce_attr %}>
+  {% if has_permission and not is_popup %}
+  <script defer src="{% static 'soy_admin/menu_search.js' %}" {% csp_nonce_attr %}></script>
+  {% endif %}
+  <script defer src="{% static 'soy_admin/shell.js' %}" {% csp_nonce_attr %}></script>
+  <script defer src="{% static 'soy_admin/naive-controls.js' %}" {% csp_nonce_attr %}></script>
+{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+
+{% block header %}
+  {% url 'admin:index' as soy_home %}
+  {% firstof soy_brand_title site_header _('Django administration') as brand_title %}
+  {% if has_permission and is_nav_sidebar_enabled %}
+    <aside class="soy-rail">
+      <a class="soy-brand" href="{{ soy_home }}" title="{{ brand_title }}">
+        {% block soy_brand %}
+          {% if soy_logo_url %}<img src="{{ soy_logo_url }}" width="32" height="32" alt="">{% else %}{% include 'soy_admin/icon.html' with name='brand' %}{% endif %}
+          <span>{{ brand_title }}</span>
+        {% endblock %}
+      </a>
+      <button class="soy-rail-close soy-icon-button" type="button" aria-label="{% translate 'Close' %}">×</button>
+      <nav id="soy-sidebar" aria-label="{% translate 'Sidebar' %}">
+        {% block soy_navigation %}
+          <a class="soy-home" href="{{ soy_home }}" title="{% translate 'Home' %}" {% if request.path == soy_home %}aria-current="page"{% endif %}>
+            {% include 'soy_admin/icon.html' with name='home' %}<span>{% translate 'Home' %}</span>
+          </a>
+          {% soy_groups soy_home as groups %}
+          {% for group in groups %}
+            {% if group.direct %}
+              <a class="soy-direct" href="{{ group.items.0.link }}" title="{{ group.title }}"{% if group.items.0.current %} aria-current="{{ group.items.0.current }}"{% endif %}>
+                {% include 'soy_admin/icon.html' with name=group.icon %}<span>{{ group.title }}</span>
+              </a>
+            {% else %}
+              <details class="soy-group"{% if group.open %} open{% endif %}>
+                <summary title="{{ group.title }}">
+                  {% include 'soy_admin/icon.html' with name=group.icon %}<span>{{ group.title }}</span>{% include 'soy_admin/icon.html' with name='chevron' %}
+                </summary>
+                {% for item in group.items %}
+                  <a href="{{ item.link }}"{% if item.current %} aria-current="{{ item.current }}"{% endif %}>
+                    {% include 'soy_admin/icon.html' with name=item.icon %}<span>{{ item.title }}</span>
+                  </a>
+                {% endfor %}
+              </details>
+            {% endif %}
+          {% endfor %}
+        {% endblock %}
+      </nav>
+    </aside>
+    <button type="button" class="soy-overlay" aria-label="{% translate 'Close' %}" hidden></button>
+  {% endif %}
+  {% if has_permission %}
+    <header id="header" class="soy-topbar">
+      {% if is_nav_sidebar_enabled %}
+        <button type="button" class="soy-menu-toggle soy-icon-button" aria-controls="soy-sidebar" aria-expanded="true" aria-label="{% translate 'Toggle navigation' %}" title="{% translate 'Toggle navigation' %}">
+          {% include 'soy_admin/icon.html' with name='menu' %}
+        </button>
+      {% endif %}
+      {% if request.path == soy_home %}<span class="soy-index-label">{% include 'soy_admin/icon.html' with name='home' %}{% translate 'Home' %}</span>{% endif %}
+      <div class="soy-header-tools">
+        {% block soy_header_tools %}
+          {% if is_nav_sidebar_enabled %}
+            <button type="button" class="soy-icon-button" id="soy-search-open" hidden aria-haspopup="dialog" aria-controls="soy-menu-search" aria-label="{% translate 'Search menus' %}">{% include 'soy_admin/icon.html' with name='search' %}<span>{% translate 'Search menus' %}</span><kbd aria-hidden="true"></kbd></button>
+          {% endif %}
+          <button type="button" class="soy-icon-button" id="soy-fullscreen" hidden aria-pressed="false" aria-label="{% translate 'Full screen' %}" title="{% translate 'Full screen' %}"><span class="soy-focus-icon-enter">{% include 'soy_admin/icon.html' with name='expand' %}</span><span class="soy-focus-icon-exit">{% include 'soy_admin/icon.html' with name='contract' %}</span></button>
+          {% include "admin/color_theme_toggle.html" %}
+          <details class="soy-account">
+            <summary>{% include 'soy_admin/icon.html' with name='avatar' %}<span>{% firstof user.get_short_name user.get_username %}</span>{% include 'soy_admin/icon.html' with name='chevron' %}</summary>
+            <div class="soy-dropdown">
+              {% if site_url and show_view_on_site != False %}<a href="{{ site_url }}">{% translate 'View site' %}</a>{% endif %}
+              {% url 'django-admindocs-docroot' as docsroot %}{% if docsroot %}<a href="{{ docsroot }}">{% translate 'Documentation' %}</a>{% endif %}
+              {% if user.has_usable_password %}<a href="{% url 'admin:password_change' %}">{% translate 'Change password' %}</a>{% endif %}
+              <form method="post" action="{% url 'admin:logout' %}">{% csrf_token %}<button type="submit">{% translate 'Log out' %}</button></form>
+            </div>
+          </details>
+        {% endblock %}
+      </div>
+    </header>
+    {% if is_nav_sidebar_enabled %}{% include 'soy_admin/menu_search.html' %}{% endif %}
+    {% block soy_tabs %}
+      {% soy_tab_scope as tab_scope %}
+      <nav class="soy-tabs" data-scope="{{ tab_scope }}" data-home="{{ soy_home }}" data-close-label="{% translate 'Close' %}" aria-label="{% translate 'Navigation' %}">
+        <div class="soy-tab-list">
+          <a href="{{ soy_home }}" {% if request.path == soy_home %}aria-current="page"{% endif %}>{% include 'soy_admin/icon.html' with name='home' %}{% translate 'Home' %}</a>
+          {% if request.path != soy_home %}
+            <span class="soy-current-tab" aria-current="page">{% include 'soy_admin/icon.html' with name='list' %}{% firstof soy_tab_title cl.opts.verbose_name_plural title %}</span>
+          {% endif %}
+        </div>
+        <div class="soy-tab-actions">
+          <a class="soy-refresh soy-icon-button" href="{{ request.get_full_path }}" aria-label="{% translate 'Refresh page' %}" title="{% translate 'Refresh page' %}">{% include 'soy_admin/icon.html' with name='refresh' %}</a>
+          <button type="button" class="soy-icon-button" id="soy-focus-mode" hidden aria-pressed="false" aria-label="{% translate 'Expand workspace' %}" title="{% translate 'Expand workspace' %}"><span class="soy-focus-icon-enter">{% include 'soy_admin/icon.html' with name='expand' %}</span><span class="soy-focus-icon-exit">{% include 'soy_admin/icon.html' with name='contract' %}</span></button>
+        </div>
+      </nav>
+    {% endblock %}
+  {% else %}
+    <header id="header"><div id="branding">{% block branding %}<div id="site-name"><a href="{{ soy_home }}">{{ brand_title }}</a></div>{% endblock %}</div></header>
+  {% endif %}
+{% endblock %}

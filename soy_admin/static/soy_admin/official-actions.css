@@ -1,0 +1,90 @@
+/* Keep the real summary as the disclosure's focus and activation target. */
+.soy-admin summary.soy-button:has(> .soy-ui-action) {
+    padding: 0;
+    min-height: 0;
+    border: 0;
+    background: transparent;
+}
+.soy-admin summary > .soy-ui-action { vertical-align: middle; }
+.soy-admin .soy-ui-action { max-width: 100%; vertical-align: middle; }
+.soy-ui-action .n-button__content { gap: 6px; }
+.soy-ui-action .soy-icon {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.soy-ui-action .n-button:focus-visible, .soy-admin summary:has(> .soy-ui-action):focus-visible {
+    outline: 2px solid var(--soy-accent-text);
+    outline-offset: 2px;
+}
+
+/* Django core supplies its own link rules even when the fallback theme is scoped. */
+.soy-admin #container .soy-ui-action a.n-button {
+    float: none;
+    display: inline-flex;
+    padding: var(--n-padding);
+    color: var(--n-text-color);
+    background: var(--n-color);
+    border-radius: var(--n-border-radius);
+    font-size: var(--n-font-size);
+    font-weight: var(--n-font-weight);
+    letter-spacing: normal;
+    text-transform: none;
+    text-decoration: none;
+}
+.soy-admin #container .soy-ui-action a.n-button:hover { color: var(--n-text-color-hover); background: var(--n-color-hover); }
+.soy-admin #container .soy-ui-action a.n-button:focus-visible { color: var(--n-text-color-focus); background: var(--n-color-focus); }
+.soy-admin #container .soy-ui-action a.n-button:active { color: var(--n-text-color-pressed); background: var(--n-color-pressed); }
+
+.soy-ui-pagination .n-pagination-item { padding: 0; }
+.soy-admin #container .soy-ui-pagination .n-pagination-item a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    min-width: var(--n-item-size);
+    padding: 0 4px;
+    background: transparent;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+}
+.soy-ui-pagination a:focus-visible { outline: 2px solid var(--soy-accent-text); outline-offset: 1px; }
+
+.soy-dropdown .soy-ui-action, .soy-dropdown .soy-ui-action .n-button { width: 100%; }
+.soy-dropdown .soy-ui-action .n-button { justify-content: start; }
+.soy-topbar .soy-ui-soy-menu-toggle { grid-column: 1; justify-self: start; }
+.soy-collapsed .soy-ui-soy-menu-toggle .soy-icon { transform: scaleX(-1); }
+.soy-ui-action .soy-focus-icon-exit, .soy-ui-action [aria-pressed="true"] .soy-focus-icon-enter { display: none; }
+.soy-ui-action [aria-pressed="true"] .soy-focus-icon-exit { display: inline-flex; }
+.soy-ui-theme-toggle svg { width: 18px; height: 18px; fill: var(--soy-text); color: transparent; }
+.login-brand .soy-ui-theme-toggle { margin-inline-start: auto; }
+.soy-ui-login-submit, .soy-ui-login-submit .n-button { width: 100%; }
+.login-code .soy-ui-login-submit { grid-area: submit; margin-block-start: 22px; }
+.login-code .soy-ui-login-send { grid-area: send; }
+.customer-dialog-footer .soy-ui-customer-full-link { margin-inline-end: auto; }
+.soy-ui-action[data-action-id="soy-search-open"] kbd {
+    padding: 2px 4px;
+    border: 1px solid var(--soy-line);
+    border-radius: 4px;
+    color: var(--soy-muted);
+    font: 500 11px/1 system-ui, sans-serif;
+}
+@media (min-width: 768px) {
+    .soy-admin .soy-rail .soy-ui-soy-rail-close { display: none; }
+}
+@media (max-width: 767px) {
+    .soy-admin .soy-rail .soy-ui-soy-rail-close { position: absolute; inset-inline-end: 6px; top: 11px; }
+    .soy-admin .soy-ui-action[data-action-id="soy-fullscreen"] { display: none; }
+}
+@media (max-width: 800px) {
+    .soy-ui-action[data-action-id="soy-search-open"] .n-button__content > :is(span, kbd) { display: none; }
+}

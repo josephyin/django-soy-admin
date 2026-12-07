@@ -1,0 +1,17 @@
+{% load i18n %}
+<dialog class="soy-dialog soy-record-dialog" aria-labelledby="soy-record-title"
+        {% if cl %}data-row-link-columns="{% for field in cl.list_display %}{% if field in cl.list_display_links %}{{ forloop.counter0 }} {% endif %}{% endfor %}"{% endif %}
+        data-loading="{% translate 'Loading…' %}" data-failed="{% translate 'Unable to load details.' %}">
+  <header class="soy-dialog-header">
+    <h2 id="soy-record-title">{% translate 'Details' %}</h2>
+    <form method="dialog">
+      <button type="button" class="soy-button" data-soy-record-back hidden>{% translate 'Back' %}</button>
+      <button class="soy-icon-button" aria-label="{% translate 'Close' %}" autofocus>×</button>
+    </form>
+  </header>
+  <div class="soy-dialog-body soy-record-body"><p class="soy-record-feedback" role="status"></p><div data-soy-record-content></div></div>
+  <footer class="soy-dialog-footer">
+    <form method="dialog"><button class="soy-button">{% translate 'Close' %}</button></form>
+    <a class="soy-button soy-button--primary" data-soy-record-full>{% translate 'Open full page' %}</a>
+  </footer>
+</dialog>

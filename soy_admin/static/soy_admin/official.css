@@ -1,0 +1,34 @@
+.soy-admin .soy-native-source, .soy-admin .soy-ui[hidden] { display: none !important; }
+.soy-admin .soy-ui:has(> .n-date-picker, > .n-time-picker) + :is(.vDateField, .vTimeField) + .datetimeshortcuts {
+    display: none !important;
+}
+.soy-ui { box-sizing: border-box; min-width: 0; max-width: 100%; }
+.soy-ui:is([data-soy-field=text], [data-soy-field=number], [data-soy-field=textarea], [data-soy-field=date], [data-soy-field=file]),
+.soy-ui:has(> .n-select, > .n-auto-complete) { display: inline-block; width: 100%; }
+.soy-ui.soy-filter-control { display: grid; gap: 7px; }
+.soy-login-methods { display: block; margin-bottom: 22px; }
+.soy-login-methods .n-radio-group { width: 100%; display: flex; }
+.soy-login-methods .n-radio-button { flex: 1; text-align: center; }
+.login-code .soy-ui[data-soy-field] { grid-area: code; }
+.soy-admin .soy-search-input > .soy-icon,
+.soy-admin .customer-search-box > .soy-icon,
+.soy-admin .soy-search-input > kbd,
+.soy-admin .customer-search-box > kbd { z-index: 1; pointer-events: none; }
+:is(.soy-search-input,.customer-search-box) > .soy-ui .n-input-wrapper { padding-inline-start: 36px; }
+:is(.soy-search-input,.customer-search-box):has(> kbd:not([hidden])) > .soy-ui .n-input-wrapper { padding-inline-end: 37px; }
+.soy-search-field > .soy-ui[data-soy-field] { flex: 1; }
+.soy-ui .n-input input, .soy-ui .n-input textarea {
+    border: 0; background: transparent; color: inherit; border-radius: 0;
+    font: inherit; margin: 0; min-height: 0; width: 100%; outline: none;
+}
+.soy-admin .soy-validation { display: block; color: var(--error-fg); margin-top: 4px; }
+.soy-admin .v-binder-follower-container { font-family: inherit; }
+.soy-admin .aligned .flex-container > .soy-ui:has(> .n-input, > .n-select, > .n-date-picker, > .n-input-number) { width: min(100%, 32rem); }
+.customer-pagination > .soy-ui, .po-pager label > .soy-ui, .billing-pager label > .soy-ui { width: auto; min-width: 5em; }
+.soy-ui-menu { display: block; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; padding-block: 8px; }
+.soy-admin #container .soy-ui-menu .n-menu-item-content-header a:any-link, .soy-admin .n-dropdown-option-body a:any-link { color: inherit; text-decoration: none; }
+.soy-menu-glyph { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.soy-account-name { max-width: 145px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 767px) { .soy-account-name { max-width: 5em; } }
+
+.soy-ui:has(> .n-select, > .n-input, > .n-date-picker, > .n-input-number) { font-weight: 400; }

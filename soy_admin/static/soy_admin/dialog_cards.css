@@ -1,0 +1,47 @@
+/* The native dialog supplies the top layer and backdrop. NCard supplies the panel and its sections. */
+.soy-admin dialog.soy-card-dialog,
+.soy-admin #soy-menu-search.soy-card-dialog,
+.soy-admin #customer-dialog.soy-card-dialog {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    border-radius: var(--soy-radius);
+    /* Floating selects and calendars live in the dialog's top layer. Only the
+       card content should clip and scroll, including near the last field. */
+    overflow: visible;
+}
+.soy-card-dialog > .soy-dialog-card {
+    min-height: 0;
+    max-height: inherit;
+}
+.soy-card-slot { display: contents; }
+.soy-dialog-card .soy-card-content {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: auto;
+}
+.soy-dialog-card .soy-card-header,
+.soy-dialog-card .soy-card-footer { flex: none; }
+.soy-dialog-card .soy-card-footer:has(footer[hidden]) { display: none; }
+.soy-admin .soy-dialog-card :is(.soy-dialog-header, .customer-dialog-header, .billing-dialog-header,
+    .soy-dialog-body, .customer-dialog-body, .billing-dialog-body, .soy-dialog-footer, .customer-dialog-footer,
+    .soy-search-help) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+.soy-admin .soy-dialog-card :is(.soy-dialog-header, .customer-dialog-header, .billing-dialog-header) h2 {
+    font: inherit;
+    color: inherit;
+}
+.soy-admin #soy-menu-search.soy-card-dialog .soy-search-field:has(.n-input) {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+}
+@media (max-width: 767px) {
+    #soy-menu-search.soy-card-dialog > .soy-dialog-card { height: 100%; }
+    #soy-menu-search.soy-card-dialog .soy-card-footer { display: none; }
+}

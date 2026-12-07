@@ -1,0 +1,26 @@
+/* Keep server-rendered fallback styles out of mounted Naive UI components. */
+@scope (:root) to (.soy-ui > *, .v-binder-follower-container) {
+.soy-admin .soy-record-dialog {
+    width: min(680px, calc(100vw - 32px));
+    max-height: min(85dvh, 780px);
+}
+.soy-record-dialog header h2 { margin: 0; min-width: 0; overflow-wrap: anywhere; font-size: 18px; }
+.soy-record-dialog form { flex: none; margin: 0; }
+.soy-record-dialog header form { display: flex; align-items: center; gap: 8px; }
+.soy-record-dialog header .soy-icon-button { font-size: 23px; }
+.soy-record-feedback { color: var(--soy-muted); margin: 0; }
+.soy-record-feedback:empty { display: none; }
+.soy-record-body section + section { margin-block-start: 22px; }
+.soy-record-body h3 { margin: 0 0 10px; font-size: 14px; color: var(--soy-text); }
+.soy-record-body dl {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px;
+    margin: 0; padding: 16px 18px; border-radius: var(--soy-radius); background: var(--soy-subtle);
+}
+.soy-record-body dt { color: var(--soy-muted); font-size: 12px; }
+.soy-record-body dd { margin: 4px 0 0; overflow-wrap: anywhere; color: var(--soy-text); }
+.soy-record-body dl > div:has(br, ul), .soy-record-body .soy-record-wide { grid-column: 1 / -1; }
+.soy-record-body ul { margin: 0 0 8px; padding-inline-start: 18px; }
+@media (max-width: 600px) {
+    .soy-record-body dl { grid-template-columns: minmax(0, 1fr); }
+}
+}

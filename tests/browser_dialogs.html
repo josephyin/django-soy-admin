@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Django dialog integration</title>
+<link rel="stylesheet" href="../soy_admin/static/soy_admin/official.css">
+<link rel="stylesheet" href="../soy_admin/static/soy_admin/dialog_cards.css">
+<script defer src="../soy_admin/static/soy_admin/naive-controls.js"></script>
+<body class="soy-admin">
+<main id="content">
+  <button id="opener" type="button">Open</button>
+  <dialog id="billing-dialog" class="soy-dialog" aria-labelledby="title" style="width:420px;max-height:65vh">
+    <header class="billing-dialog-header"><h2 id="title">Invoice</h2></header>
+    <div class="billing-dialog-body" data-billing-body></div>
+    <footer><form method="dialog"><button value="accepted">Done</button></form></footer>
+  </dialog>
+  <dialog id="soy-menu-search" aria-labelledby="search-label">
+    <label id="search-label">Search <input id="search" type="search"></label>
+    <div role="listbox"></div>
+    <div class="soy-search-help">Esc</div>
+  </dialog>
+</main>
+<output id="result">running</output>
+<script>
+const dialog = document.querySelector('#billing-dialog');
+const opener = document.querySelector('#opener');
+const body = dialog.querySelector('[data-billing-body]');
+const originalForm = dialog.querySelector('form');
+opener.addEventListener('click', () => dialog.showModal());
+const events = [];
+dialog.addEventListener('close', () => { events.push('close'); opener.focus(); });
+dialog.addEventListener('cancel', () => events.push('cancel'));
+originalForm.addEventListener('submit', () => events.push('submit'));
+
+document.addEventListener('DOMContentLoaded', async () => {
+    const result = document.querySelector('#result');
+    function check(ok, label) { if (!ok) throw Error(label); }
+    async function until(test, label) {
+        for (let i = 0; i < 100; i++) {
+            if (test()) return;
+            await new Promise(resolve => setTimeout(resolve, 25));
+        }
+        throw Error(label);
+    }
+    try {
+        await until(() => dialog.querySelector('.n-card .n-button'), 'dialog card controls');
+        check(dialog.querySelector('.n-card [data-billing-body]') === body, 'preserved body');
+        check(dialog.querySelector('.n-card form') === originalForm, 'preserved form');
+        const visibleOpener = opener.previousElementSibling.querySelector('button');
+        visibleOpener.focus();
+        visibleOpener.click();
+        check(dialog.matches(':modal'), 'native top layer');
+        body.innerHTML = '<label>Status<select name="status"><option>Draft</option><option>Paid</option></select></label>';
+        await until(() => body.querySelector('.n-select'), 'late select mounted');
+        const select = body.querySelector('.n-base-selection');
+        select.click();
+        await until(() => dialog.querySelector('.n-select-menu [role=option]'), 'popup inside top layer');
+        const option = [...dialog.querySelectorAll('.n-select-menu [role=option]')].find(el => el.textContent === 'Paid');
+        option.click();
+        check(body.querySelector('select').value === 'Paid', 'popup interactive');
+        originalForm.querySelector('.n-button').click();
+        await until(() => !dialog.open && events.includes('close'), 'dialog submission closed');
+        check(dialog.returnValue === 'accepted' && events.includes('submit'), 'native method=dialog');
+        check(document.activeElement === visibleOpener, 'restored focus');
+        visibleOpener.click();
+        dialog.requestClose();
+        await until(() => !dialog.open, 'cancel closes');
+        check(events.includes('cancel'), 'cancel dispatched');
+
+        const search = document.querySelector('#soy-menu-search');
+        search.showModal();
+        document.getElementById('search').focus();
+        check(search.querySelector('.n-card input') === document.activeElement, 'search card focus');
+        search.close();
+        result.textContent = 'PASS';
+    } catch (error) {
+        result.textContent = 'FAIL ' + error.message;
+        console.error(error);
+    }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="brand" viewBox="0 0 32 32"><path fill="currentColor" d="M16 1 30 9l-14 8L2 9z"/><path fill="currentColor" opacity=".74" d="m2 13 14 8 14-8v5l-14 8-14-8z"/><path fill="currentColor" opacity=".45" d="m2 22 14 8 14-8v2L16 32 2 24z"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5.5 9.5v11H10v-6h4v6h4.5v-11"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 5h18M10 12h11M3 19h18m3-10-3 3 3 3"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M3 7V5h7l2 3h8a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7Z"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M7.5 9h1m3 0h5M7.5 14h1m3 0h5"/></symbol>
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
+  <symbol id="archive" viewBox="0 0 24 24"><path d="M3 4h18v4H3z M5 8v12h14V8 M9 12h6"/></symbol>
+  <symbol id="folder_open" viewBox="0 0 24 24"><path d="M3 18V5h7l3 3h7v3 M3 19l3-8h16l-3 8z"/></symbol>
+  <symbol id="group" viewBox="0 0 24 24"><path d="M14 20v-2a5 5 0 0 0-10 0v2 M16 13a5 5 0 0 1 5 5v2 M9 4a3.5 3.5 0 1 0 .1 0z M16 4a3.5 3.5 0 0 1 0 7"/></symbol>
+  <symbol id="person" viewBox="0 0 24 24"><path d="M12 3a4 4 0 1 0 .1 0z M4 21v-2a8 8 0 0 1 16 0v2z"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></symbol>
+  <symbol id="confirmation_number" viewBox="0 0 24 24"><path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4z M15 7v2m0 2v2m0 2v2"/></symbol>
+  <symbol id="extension" viewBox="0 0 24 24"><path d="M4 8h5V6a2.5 2.5 0 1 1 5 0v2h5v5h1a2.5 2.5 0 1 1 0 5h-1v3h-6v-2a2 2 0 1 0-4 0v2H4z"/></symbol>
+  <symbol id="widgets" viewBox="0 0 24 24"><path d="M3 5h7v7H3z M16 2l5 5-5 5-5-5z M3 15h7v6H3z M14 15h7v6h-7z"/></symbol>
+  <symbol id="dns" viewBox="0 0 24 24"><path d="M3 3h18v7H3z M3 14h18v7H3z M6 6.5h1m4 0h7M6 17.5h1m4 0h7"/></symbol>
+  <symbol id="deployed_code" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10"/></symbol>
+  <symbol id="new_releases" viewBox="0 0 24 24"><path d="m12 2 3 3 4 .5.5 4 2.5 2.5-2.5 3-.5 4-4 .5-3 2.5-3-2.5-4-.5-.5-4L2 12l2.5-2.5.5-4L9 5z M8 12l3 3 5-6"/></symbol>
+  <symbol id="package_2" viewBox="0 0 24 24"><path d="M3 8l3-5h12l3 5v13H3z M3 8h18 M12 3v5 M9 13h6"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-3 18"/></symbol>
+  <symbol id="history" viewBox="0 0 24 24"><path d="M3 4v5h5 M3 9a9 9 0 1 1 0 7 M12 7v5l3 2"/></symbol>
+  <symbol id="grid_view" viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></symbol>
+  <symbol id="verified_user" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 6-5 9-8 11-3-2-8-5-8-11V5z M8 12l3 3 5-6"/></symbol>
+  <symbol id="manage_accounts" viewBox="0 0 24 24"><path d="M9 3a3.5 3.5 0 1 0 .1 0z M2 20v-2a7 7 0 0 1 10-6 M17 12l4 2v5l-4 2-4-2v-5z M17 15v3"/></symbol>
+  <symbol id="upload_file" viewBox="0 0 24 24"><path d="M4 3h10l5 5v4 M14 3v5h5 M4 3v18h9 M17 21v-8m-4 4 4-4 4 4"/></symbol>
+  <symbol id="payments" viewBox="0 0 24 24"><path d="M2 5h20v14H2z M2 10h20 M6 15h4"/></symbol>
+  <symbol id="receipt" viewBox="0 0 24 24"><path d="M5 3l2 1 2-1 3 1 3-1 2 1 2-1v18l-3-2-4 2-4-2-3 2z M8 8h8 M8 12h8"/></symbol>
+  <symbol id="receipt_long" viewBox="0 0 24 24"><path d="M5 2l3 2 4-2 4 2 3-2v20l-3-2-4 2-4-2-3 2z M8 8h8 M8 12h8 M8 16h5"/></symbol>
+  <symbol id="webhook" viewBox="0 0 24 24"><path d="M10 7a3.5 3.5 0 1 1 5 1 M12 6l6 9 M18 13a3.5 3.5 0 1 1-3 4 M18 17H6 M7 20a3.5 3.5 0 1 1-3-6 M6 16l5-8"/></symbol>
+  <symbol id="subscriptions" viewBox="0 0 24 24"><path d="M7 3h10 M5 6h14 M3 9h18v12H3z m7 3 5 3-5 3z"/></symbol>
+  <symbol id="sell" viewBox="0 0 24 24"><path d="M3 3h8l10 10-8 8L3 11z M7 7h.1"/></symbol>
+  <symbol id="campaign" viewBox="0 0 24 24"><path d="M3 9h7l10-5v16l-10-5H3z M6 15l2 6h4l-2-6 M10 9v6"/></symbol>
+  <symbol id="redeem" viewBox="0 0 24 24"><path d="M3 9h18v4H3z M5 13v8h14v-8 M12 9v12 M12 9C3 9 5 2 8 3c2 0 4 4 4 6zm0 0c9 0 7-7 4-6-2 0-4 4-4 6z"/></symbol>
+  <symbol id="casino" viewBox="0 0 24 24"><path d="M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z M7 7h.5 M16.5 7h.5 M12 12h.5 M7 17h.5 M16.5 17h.5"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 8 4v6c0 5-5 9-8 10-3-1-8-5-8-10V6z"/></symbol>
+  <symbol id="pets" viewBox="0 0 24 24"><path d="M7 16c1-1 2-5 5-5s4 4 5 5c2 4-1 5-3 4l-2-.5-2 .5c-2 1-5 0-3-4z M4.5 9a1.5 2.5 0 1 0 .1 0z M9 3a1.5 2.5 0 1 0 .1 0z M15 3a1.5 2.5 0 1 0 .1 0z M19.5 9a1.5 2.5 0 1 0 .1 0z"/></symbol>
+  <symbol id="category" viewBox="0 0 24 24"><path d="m8 3 4 7H4z M14 13h7v7h-7z M7 13a3.5 3.5 0 1 0 .1 0z"/></symbol>
+  <symbol id="diamond" viewBox="0 0 24 24"><path d="m2 9 5-6h10l5 6-10 13z M2 9h20 M7 3l5 19 5-19"/></symbol>
+  <symbol id="toll" viewBox="0 0 24 24"><path d="M15 5a7 7 0 1 1 0 14 7 7 0 1 1 0-14z M7 6a7 7 0 0 0 0 12 M15 9v6"/></symbol>
+  <symbol id="inventory_2" viewBox="0 0 24 24"><path d="M3 3h18v5H3z M5 8v13h14V8 M9 12h6v3H9z"/></symbol>
+  <symbol id="format_list_numbered" viewBox="0 0 24 24"><path d="M3 5l2-1v5m-2 0h4 M3 15c1-3 5-2 3 1l-3 4h4 M10 6h11m-11 6h11m-11 6h11"/></symbol>
+  <symbol id="account_balance_wallet" viewBox="0 0 24 24"><path d="M3 7l14-4 2 4 M3 7h18v14H3z M21 11h-6v6h6 M17 14h.1"/></symbol>
+  <symbol id="account_balance" viewBox="0 0 24 24"><path d="m2 8 10-6 10 6z M4 21h16 M6 10v8m6-8v8m6-8v8"/></symbol>
+  <symbol id="avatar" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 .1 0z M12 6a3 3 0 1 0 .1 0z M5 19c2-6 12-6 14 0"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+  <symbol id="contract" viewBox="0 0 24 24"><path d="M9 3v6H3m12-6v6h6m0 6h-6v6m-6 0v-6H3"/></symbol>
+  <symbol id="refresh" viewBox="0 0 24 24"><path d="M20 9a8 8 0 1 0 .5 5 M20 3v6h-6"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><path d="M10.5 3a7.5 7.5 0 1 0 .1 0z M16 16l5 5"/></symbol>
+</svg>

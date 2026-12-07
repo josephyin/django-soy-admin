@@ -1,0 +1,19 @@
+{% load i18n soy_navigation %}
+{% if cl.search_fields %}
+  <div id="toolbar" class="soy-list-search">
+    <form id="changelist-search" method="get" role="search" aria-labelledby="soy-list-search-label">
+      <div class="soy-search-control">
+        <label for="searchbar" id="soy-list-search-label">{% translate 'Keyword' %}</label>
+        <div class="soy-search-input">{% include 'soy_admin/icon.html' with name='search' %}<input type="search" name="{{ search_var }}" value="{{ cl.query }}" id="searchbar" data-soy-search-input {% if cl.search_help_text %}aria-describedby="searchbar_helptext"{% endif %}><kbd class="soy-search-key" aria-hidden="true" hidden>/</kbd></div>
+      </div>
+      <input type="submit" value="{% translate 'Search' %}">
+      {% if show_result_count %}
+        <span class="soy-result-count">{% blocktranslate count counter=cl.result_count %}{{ counter }} result{% plural %}{{ counter }} results{% endblocktranslate %} · <a href="{% soy_unfiltered_url cl %}">{% if cl.show_full_result_count %}{% blocktranslate with full_result_count=cl.full_result_count %}{{ full_result_count }} total{% endblocktranslate %}{% else %}{% translate 'Show all' %}{% endif %}</a></span>
+      {% endif %}
+      {% if cl.search_help_text %}<div class="help" id="searchbar_helptext">{{ cl.search_help_text }}</div>{% endif %}
+      {% for key, values in cl.filter_params.items %}
+        {% if key != search_var %}{% for value in values %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}{% endif %}
+      {% endfor %}
+    </form>
+  </div>
+{% endif %}

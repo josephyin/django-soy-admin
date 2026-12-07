@@ -1,0 +1,15 @@
+{% load i18n %}
+<details class="soy-filter-picker" name="soy-list-filters">
+  <summary>
+    <span class="soy-filter-label">{{ title|capfirst }}</span>
+    <span class="soy-filter-value">
+      <span class="soy-filter-selection" data-placeholder="{% translate 'Select' %}">{% for choice in choices %}{% if choice.selected %}<span>{{ choice.display }}</span>{% endif %}{% endfor %}</span>
+      {% include 'soy_admin/icon.html' with name='chevron' %}
+    </span>
+  </summary>
+  <ul aria-label="{{ title }}">
+    {% for choice in choices %}
+      <li{% if choice.selected %} class="selected"{% endif %}><a href="{{ choice.query_string|iriencode }}"{% if choice.selected %} aria-current="true"{% endif %}>{{ choice.display }}</a></li>
+    {% endfor %}
+  </ul>
+</details>

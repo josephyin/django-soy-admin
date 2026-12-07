@@ -1,0 +1,3 @@
+include frontend/*.js frontend/*.mjs frontend/package.json frontend/pnpm-lock.yaml
+include frontend/licenses/*.txt
+recursive-include tests *.py *.html

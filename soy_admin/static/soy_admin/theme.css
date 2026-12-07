@@ -1,0 +1,473 @@
+/* Keep server-rendered fallback styles out of mounted Naive UI components. */
+@scope (:root) to (.soy-ui > *, .v-binder-follower-container) {
+/* Layout dimensions and palette follow the vertical Soybean Admin preset. */
+.soy-admin {
+    --soy-accent: #646cff;
+    --soy-accent-text: light-dark(#4e55c7, #a6aaff);
+    --soy-active: light-dark(#efefff, #303048);
+    --soy-canvas: light-dark(#f7fafc, #121212);
+    --soy-surface: light-dark(#fff, #1c1c1c);
+    --soy-text: light-dark(#1f1f1f, #e0e0e0);
+    --soy-muted: light-dark(#626773, #b4b6bd);
+    --soy-line: light-dark(#e7e9ed, #36373c);
+    --soy-subtle: light-dark(#f8f8fa, #25262a);
+    --soy-radius: 6px;
+    --soy-rail-width: 220px;
+    --soy-card-shadow: 0 1px 3px rgb(28 35 52 / 4%), 0 4px 18px -10px rgb(28 35 52 / 12%);
+    --body-bg: var(--soy-surface);
+    --body-fg: var(--soy-text);
+    --body-loud-color: var(--soy-text);
+    --body-medium-color: var(--soy-text);
+    --body-quiet-color: var(--soy-muted);
+    --hairline-color: var(--soy-line);
+    --border-color: light-dark(#d5d7dd, #494a50);
+    --secondary: var(--soy-accent);
+    --header-bg: var(--soy-surface);
+    --header-link-color: var(--soy-text);
+    --header-branding-color: var(--soy-accent-text);
+    --link-fg: var(--soy-accent-text);
+    --link-hover-color: var(--soy-accent);
+    --link-selected-fg: var(--soy-accent-text);
+    --button-bg: #535bd8;
+    --button-hover-bg: #4149bd;
+    --default-button-bg: var(--button-bg);
+    --default-button-hover-bg: var(--button-hover-bg);
+    --object-tools-bg: var(--button-bg);
+    --object-tools-hover-bg: var(--button-hover-bg);
+    --darkened-bg: var(--soy-subtle);
+    --selected-bg: var(--soy-active);
+    --selected-row: var(--soy-active);
+    --breadcrumbs-bg: transparent;
+    --breadcrumbs-fg: var(--soy-text);
+    --breadcrumbs-link-fg: var(--soy-muted);
+    background: var(--soy-canvas);
+    color: var(--soy-text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.soy-admin.soy-collapsed { --soy-rail-width: 64px; }
+.soy-admin #container:has(.soy-topbar) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: 56px auto 1fr auto;
+    min-width: 0;
+    width: auto;
+    height: auto;
+    min-height: 100vh;
+    align-content: start;
+}
+.soy-admin #container:has(.soy-rail) { margin-inline-start: var(--soy-rail-width); }
+.soy-admin #main { grid-area: 3 / 1 / 4 / -1; min-width: 0; }
+.soy-admin #footer { grid-area: 4 / 1 / 5 / -1; }
+.soy-admin #footer:empty { display: none; }
+.soy-admin .soy-icon {
+    display: inline-block;
+    flex: none;
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vertical-align: middle;
+}
+.soy-admin .soy-rail {
+    position: fixed;
+    inset: 0 auto 0 0;
+    inset-inline: 0 auto;
+    z-index: 24;
+    width: var(--soy-rail-width);
+    display: flex;
+    flex-direction: column;
+    background: var(--soy-surface);
+    box-shadow: 2px 0 8px rgb(29 35 41 / 5%);
+}
+.soy-admin a.soy-brand {
+    min-height: 56px;
+    padding-inline: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--soy-accent-text);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 16px;
+}
+.soy-brand .soy-icon { width: 32px; height: 32px; stroke: none; color: var(--soy-accent); }
+.soy-brand span, .soy-account summary span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#soy-sidebar { padding: 8px; overflow-y: auto; overscroll-behavior: contain; }
+.soy-admin :is(#soy-sidebar a, .soy-group summary) {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 42px;
+    padding: 7px 12px;
+    margin-block-end: 3px;
+    color: var(--soy-text);
+    border-radius: var(--soy-radius);
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+.soy-group summary, .soy-account summary { list-style: none; }
+.soy-group summary::-webkit-details-marker, .soy-account summary::-webkit-details-marker { display: none; }
+.soy-group summary .soy-icon:last-child { width: 15px; height: 15px; margin-inline-start: auto; transform: rotate(-90deg); }
+.soy-group[open] summary .soy-icon:last-child { transform: none; }
+.soy-admin #soy-sidebar .soy-group a { padding-inline-start: 30px; min-height: 37px; }
+.soy-admin :is(#soy-sidebar a, .soy-group summary):hover { background: var(--soy-subtle); }
+.soy-admin #soy-sidebar [aria-current] { background: var(--soy-active); color: var(--soy-accent-text); font-weight: 550; }
+.soy-group:has([aria-current]) summary { color: var(--soy-accent-text); }
+.soy-collapsed :is(.soy-brand span, .soy-home span, .soy-direct span, .soy-group summary span, .soy-group summary .soy-icon:last-child, #soy-sidebar .soy-group a) { display: none; }
+.soy-collapsed :is(#soy-sidebar .soy-home, #soy-sidebar .soy-direct, .soy-group summary) { justify-content: center; padding-inline: 0; }
+.soy-overlay { display: none; }
+
+.soy-admin #header.soy-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    grid-area: 1 / 1 / 2 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: center;
+    box-sizing: border-box;
+    min-width: 0;
+    width: auto;
+    overflow: visible;
+    padding: 0 12px;
+    color: var(--soy-text);
+    background: var(--soy-surface);
+    box-shadow: 0 1px 2px rgb(0 21 41 / 8%);
+}
+.soy-menu-toggle { grid-column: 1; }
+.soy-index-label { grid-column: 2; display: inline-flex; align-items: center; gap: 7px; font-size: 14px; padding-inline-start: 12px; }
+.soy-index-label .soy-icon { width: 16px; height: 16px; }
+.soy-header-tools { grid-column: 3; display: flex; align-items: center; gap: 2px; justify-self: end; }
+.soy-admin :is(.soy-icon-button, .soy-header-tools .theme-toggle, .soy-account summary) {
+    cursor: pointer;
+    color: var(--soy-text);
+    background: transparent;
+    padding: 0 8px;
+    border: 0;
+    min-width: 34px;
+    height: 34px;
+    box-sizing: border-box;
+    border-radius: var(--soy-radius);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.soy-admin :is(.soy-icon-button, .soy-header-tools .theme-toggle, .soy-account summary):hover { background: var(--soy-subtle); }
+.soy-header-tools .theme-toggle svg { width: 18px; height: 18px; }
+.soy-account { position: relative; }
+.soy-account summary { gap: 6px; max-width: 180px; font-size: 14px; }
+.soy-account summary .soy-icon:last-child { width: 13px; }
+.soy-account .soy-dropdown {
+    position: absolute;
+    inset-block-start: calc(100% + 7px);
+    inset-inline-end: 0;
+    min-width: max-content;
+    padding: 5px;
+    border: 1px solid var(--soy-line);
+    border-radius: var(--soy-radius);
+    background: var(--soy-surface);
+    box-shadow: 0 6px 20px rgb(20 25 40 / 12%);
+}
+.soy-admin .soy-dropdown :is(a, button) {
+    text-align: start;
+    color: var(--soy-text);
+    background: transparent;
+    border: 0;
+    padding: 8px 12px;
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    font: inherit;
+    cursor: pointer;
+}
+.soy-admin .soy-dropdown :is(a, button):hover { background: var(--soy-active); }
+.soy-admin #container:has(.soy-topbar) > nav:not(.soy-tabs) {
+    grid-area: 1 / 2 / 2 / 3;
+    align-self: start;
+    position: sticky;
+    top: 0;
+    z-index: 21;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding-inline: 12px;
+}
+.soy-admin .breadcrumbs {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    overflow: hidden;
+    font-size: 14px;
+    color: var(--soy-text);
+}
+.soy-admin .breadcrumbs li { text-overflow: ellipsis; overflow: hidden; flex: 0 1 auto; }
+.soy-admin .breadcrumbs a { color: var(--soy-muted); text-decoration: none; }
+.soy-admin nav.soy-tabs {
+    grid-area: 2 / 1 / 3 / -1;
+    position: sticky;
+    z-index: 14;
+    top: 56px;
+    display: flex;
+    align-items: stretch;
+    min-width: 0;
+    padding-inline: 16px;
+    height: 44px;
+    gap: 2px;
+    background: var(--soy-surface);
+    box-shadow: 0 1px 2px rgb(0 21 41 / 8%);
+}
+.soy-tab-list { display: flex; align-items: end; gap: 2px; flex: 1 1 0; min-width: 0; overflow-x: auto; scrollbar-width: thin; }
+.soy-tab-actions { display: flex; align-items: center; margin-inline-start: 8px; }
+.soy-admin .soy-tab-actions .soy-icon-button { color: var(--soy-muted); }
+.soy-admin .soy-tab-list > * {
+    color: var(--soy-muted);
+    display: inline-flex;
+    align-items: center;
+    padding: 0 15px;
+    gap: 7px;
+    min-height: 33px;
+    border-radius: 11px 11px 0 0;
+    font-size: 13px;
+    white-space: nowrap;
+    text-decoration: none;
+}
+.soy-tabs .soy-icon { width: 15px; height: 15px; }
+.soy-admin .soy-tabs [aria-current] { color: var(--soy-accent-text); background: var(--soy-active); }
+
+.soy-admin :is(#content-start, #content) { min-width: 0; box-sizing: border-box; }
+.soy-admin:not(.login) #content { width: 100%; padding: clamp(16px, 1.65vw, 26px); }
+.soy-admin .titles-and-tools { align-items: center; margin-bottom: 14px; gap: 12px; }
+.soy-admin .titles h1 { font-size: 22px; line-height: 1.4; font-weight: 650; margin: 0; color: var(--soy-text); }
+.soy-admin .titles h2 { margin-block: 4px 0; color: var(--soy-muted); font-size: 14px; }
+.soy-admin :is(#changelist-form, #toolbar, #changelist-filter, fieldset.module, .inline-group, .submit-row, .app-list .module, #content-related) {
+    box-sizing: border-box;
+    background: var(--soy-surface);
+    border: 1px solid var(--soy-line);
+    border-radius: var(--soy-radius);
+    box-shadow: var(--soy-card-shadow);
+}
+.soy-admin #changelist { background: transparent; }
+.soy-admin #changelist .changelist-form-container { display: flex; flex-flow: column nowrap; gap: 16px; }
+.soy-admin #changelist .changelist-form-container > div { width: 100%; max-width: 100%; }
+.soy-admin #toolbar { padding: 16px 18px; margin-bottom: 16px; }
+.soy-admin #toolbar form { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.soy-admin :is(input:not([type]), input[type=text], input[type=email], input[type=password], input[type=search], input[type=url], input[type=number], select, textarea), .soy-admin #toolbar #searchbar {
+    box-sizing: border-box;
+    border: 1px solid var(--border-color);
+    border-radius: var(--soy-radius);
+    background-color: var(--soy-surface);
+    color: var(--soy-text);
+    min-height: 34px;
+    padding: 5px 10px;
+    max-width: 100%;
+}
+.soy-admin :is(input, select, textarea):focus-visible { outline: 2px solid var(--soy-accent); outline-offset: 1px; }
+.soy-admin .button, .soy-admin input[type=submit], .soy-admin .object-tools a,
+.soy-admin #toolbar form input[type=submit] {
+    border: 0;
+    border-radius: var(--soy-radius);
+    box-shadow: none;
+    text-transform: none;
+    letter-spacing: normal;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 14px;
+}
+.soy-admin #toolbar form input[type=submit] { background: var(--button-bg); color: #fff; }
+.soy-admin .object-tools a:is(.addlink, .viewsitelink) { padding-inline-end: 28px; }
+.soy-admin #changelist-form { min-width: 0; padding: 16px; }
+.soy-admin #changelist-form .results { border: 1px solid var(--soy-line); border-radius: var(--soy-radius); box-sizing: border-box; }
+.soy-admin #changelist table thead th { border-color: var(--soy-line); color: var(--soy-text); background: var(--soy-subtle); text-transform: none; font-size: 13px; }
+.soy-admin #changelist table thead th .text :is(a, span) { padding: 12px 10px; }
+.soy-admin #changelist tbody :is(td, th) { padding: 11px 10px; vertical-align: middle; font-size: 14px; }
+.soy-admin #changelist tbody tr { background: var(--soy-surface); }
+.soy-admin #changelist tbody tr:hover { background: var(--soy-subtle); }
+.soy-admin #changelist tbody tr.selected { background: var(--soy-active); }
+.soy-admin #changelist .actions { padding: 0 0 12px; background: var(--soy-surface); }
+.soy-admin #changelist .changelist-footer { padding: 12px 0 0; border: 0; }
+.soy-admin .module :is(h2, caption), .soy-admin .inline-group h2 {
+    background: var(--soy-subtle);
+    color: var(--soy-text);
+    padding: 12px 16px;
+    font-size: 15px;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: normal;
+}
+.soy-admin :is(.module, .inline-group) { border-radius: var(--soy-radius); }
+.soy-admin .module :is(h2, caption) { border-radius: var(--soy-radius) var(--soy-radius) 0 0; }
+.soy-admin .form-row { padding: 14px 16px; }
+.soy-admin .aligned label { color: var(--soy-muted); }
+.soy-admin .submit-row { padding: 14px 16px; }
+.soy-admin .app-list caption a { color: var(--soy-text); }
+.soy-admin ul.messagelist { margin: 12px 16px 0; }
+.soy-admin ul.messagelist li { border-radius: var(--soy-radius); }
+.soy-admin.popup #main { display: block; }
+.soy-admin.login #container { border: 1px solid var(--soy-line); border-radius: var(--soy-radius); box-shadow: var(--soy-card-shadow); }
+
+@media (max-width: 767px) {
+    .soy-admin #container:has(.soy-rail) { margin-inline-start: 0; }
+    .soy-admin .soy-rail { width: min(260px, 86vw); visibility: hidden; }
+    .soy-admin.soy-menu-open .soy-rail { visibility: visible; }
+    .soy-admin.soy-menu-open .soy-overlay:not([hidden]) {
+        display: block;
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        z-index: 23;
+        border: 0;
+        background: rgb(15 18 25 / 30%);
+    }
+    .soy-admin.soy-menu-open { overflow: hidden; }
+    .soy-admin #container:has(.soy-topbar) > nav:not(.soy-tabs) { padding-inline: 4px; }
+    .soy-admin .breadcrumbs { font-size: 12px; }
+    .soy-account summary { max-width: 96px; }
+    .soy-admin .soy-header-tools { gap: 2px; }
+    .soy-admin:not(.login) #content { padding: 12px; }
+    .soy-admin #changelist-form, .soy-admin #changelist-filter, .soy-admin #toolbar { padding: 12px; }
+    .soy-admin #toolbar #searchbar { width: min(48vw, 260px); }
+    .soy-admin .titles h1 { font-size: 18px; }
+}
+@media print {
+    .soy-admin :is(.soy-rail, .soy-topbar, .soy-tabs, .soy-overlay) { display: none !important; }
+    .soy-admin #container:has(.soy-rail) { margin: 0; display: block; }
+}
+
+.soy-brand img { object-fit: contain; flex: none; }
+.soy-admin .soy-tabs [hidden] { display: none; }
+.soy-admin .soy-tabs .soy-page-tab { padding-inline: 11px 6px; gap: 4px; }
+.soy-page-tab a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: inherit;
+}
+.soy-admin .soy-page-tab a { text-decoration: none; color: inherit; }
+.soy-page-tab button {
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: 0;
+    color: inherit;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    font: inherit;
+    font-size: 16px;
+    cursor: pointer;
+}
+.soy-page-tab button:hover { background: var(--soy-accent-text); color: var(--soy-surface); }
+
+/* Stock Django underlines almost every link. Shell controls use focus outlines. */
+.soy-admin #container :is(.soy-rail, .soy-tabs, .breadcrumbs) a { text-decoration: none; }
+.soy-admin .soy-rail .soy-rail-close { display: none; }
+@media (max-width: 767px) {
+    .soy-admin .soy-brand { padding-inline-end: 44px; }
+    .soy-admin .soy-rail .soy-rail-close {
+        display: inline-flex;
+        position: absolute;
+        inset-inline-end: 6px;
+        top: 11px;
+        font: inherit;
+        font-size: 22px;
+    }
+}
+
+.soy-admin:not(.login) #content:is(.colMS, .colSM) { width: auto; }
+.soy-admin #content.colMS:not(:has(#content-related)) { margin-inline-end: 0; }
+.soy-admin #container :is(.soy-rail, .soy-tabs, .breadcrumbs) a:focus-visible {
+    outline: 2px solid var(--soy-accent);
+    outline-offset: -2px;
+}
+
+.soy-admin .soy-icon-button[hidden] { display: none; }
+.soy-admin .soy-header-tools .soy-icon-button,
+.soy-admin .soy-header-tools .theme-toggle { width: 36px; height: 36px; }
+.soy-account summary .soy-icon:first-child { width: 24px; height: 24px; }
+.soy-account summary { font-weight: 500; font-size: 15px; }
+.soy-collapsed .soy-menu-toggle .soy-icon { transform: scaleX(-1); }
+.soy-admin .soy-direct { font-weight: 400; }
+.soy-admin .soy-focus-icon-exit,
+.soy-admin [aria-pressed="true"] > .soy-focus-icon-enter { display: none; }
+.soy-admin [aria-pressed="true"] > .soy-focus-icon-exit { display: inline-block; }
+.soy-admin.soy-focus-mode #container:has(.soy-topbar) { margin-inline-start: 0; grid-template-rows: 0 auto 1fr auto; }
+.soy-admin.soy-focus-mode #header.soy-topbar,
+.soy-admin.soy-focus-mode .soy-rail,
+.soy-admin.soy-focus-mode #container > nav:not(.soy-tabs) { display: none; }
+.soy-admin.soy-focus-mode .soy-tabs { top: 0; }
+
+.soy-admin #soy-menu-search {
+    box-sizing: border-box;
+    position: fixed;
+    inset: min(9vh, 56px) 0 auto;
+    width: min(630px, calc(100vw - 28px));
+    max-height: 84dvh;
+    padding: 16px 16px 0;
+    border: 1px solid var(--soy-line);
+    border-radius: 10px;
+    color: var(--soy-text);
+    background: var(--soy-surface);
+    box-shadow: 0 14px 48px rgb(17 24 39 / 19%);
+}
+#soy-menu-search::backdrop { background: rgb(13 17 28 / 40%); }
+.soy-search-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 6px 4px 12px;
+    border: 1px solid var(--soy-line);
+    border-radius: var(--soy-radius);
+    color: var(--soy-muted);
+}
+.soy-search-field:focus-within { border-color: var(--soy-accent); box-shadow: 0 0 0 2px var(--soy-active); }
+.soy-admin #soy-search-input { flex: 1; min-width: 0; font: inherit; border: 0; outline: 0; padding-inline: 0; }
+.soy-search-field button { font-size: 22px; }
+#soy-search-results {
+    margin-block: 12px;
+    max-height: min(48dvh, 360px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+#soy-search-results [role=option] {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: var(--soy-radius);
+    min-height: 24px;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+#soy-search-results [aria-selected=true] { color: var(--soy-accent-text); background: var(--soy-active); }
+#soy-search-results small { margin-inline-start: auto; color: var(--soy-muted); font-size: 12px; }
+.soy-search-empty { padding: 24px 0; text-align: center; color: var(--soy-muted); }
+.soy-search-help {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 11px 16px;
+    margin-inline: -16px;
+    border-top: 1px solid var(--soy-line);
+    color: var(--soy-muted);
+    font-size: 12px;
+}
+.soy-search-help kbd { padding: 2px 5px; margin-inline-end: 2px; border: 1px solid var(--soy-line); border-radius: 3px; background: var(--soy-subtle); font: inherit; }
+@media (max-width: 767px) {
+    .soy-admin #soy-fullscreen, .soy-admin #container:has(.soy-topbar) > nav:not(.soy-tabs) { display: none; }
+    .soy-admin nav.soy-tabs { padding-inline: 8px; }
+    .soy-admin #soy-menu-search { inset: 0; margin: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; border-radius: 0; }
+    #soy-search-results { max-height: calc(100dvh - 96px); }
+    .soy-search-help { display: none; }
+}
+}

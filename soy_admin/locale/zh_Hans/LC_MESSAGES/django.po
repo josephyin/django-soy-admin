@@ -1,0 +1,57 @@
+# Simplified Chinese translations for the administration shell.
+msgid ""
+msgstr "Language: zh_Hans\nContent-Type: text/plain; charset=UTF-8\nPlural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Close"
+msgstr "关闭"
+
+msgid "Back"
+msgstr "返回"
+
+msgid "Expand workspace"
+msgstr "展开内容区"
+
+msgid "Full screen"
+msgstr "全屏"
+
+msgid "Navigation"
+msgstr "导航"
+
+msgid "No matching menus"
+msgstr "没有匹配的菜单"
+
+msgid "No results found."
+msgstr "没有找到符合条件的记录。"
+
+msgid "Open"
+msgstr "打开"
+
+msgid "Refresh page"
+msgstr "刷新页面"
+
+msgid "Search menus"
+msgstr "搜索菜单"
+
+msgid "Keyword"
+msgstr "关键词"
+
+msgid "Select"
+msgstr "选择"
+
+msgid "Sidebar"
+msgstr "侧边栏"
+
+msgid "Toggle navigation"
+msgstr "展开或收起导航"
+
+msgid "Details"
+msgstr "查看详情"
+
+msgid "Loading…"
+msgstr "正在加载…"
+
+msgid "Unable to load details."
+msgstr "暂时无法读取详情，可打开完整页面查看。"
+
+msgid "Open full page"
+msgstr "打开完整页面"
