@@ -55,3 +55,6 @@ msgstr "暂时无法读取详情，可打开完整页面查看。"
 
 msgid "Open full page"
 msgstr "打开完整页面"
+
+msgid "You're signed out"
+msgstr "已退出登录"

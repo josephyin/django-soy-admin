@@ -1,4 +1,4 @@
-import { createApp, h, markRaw, ref, shallowReactive, Teleport } from 'vue';
+import { createApp, h, markRaw, nextTick, ref, shallowReactive, Teleport } from 'vue';
 import { darkTheme, dateZhCN, NConfigProvider, NRadioButton, NRadioGroup, zhCN } from 'naive-ui';
 import { dialogCards } from './dialogs.js';
 import { paginationControl, paginationSelector } from './pagination.js';
@@ -150,7 +150,16 @@ function start() {
   }, () => [...renderDialogs(), ...Array.from(portals.values(), entry =>
     h(Teleport, { key: entry.key, to: entry.host }, [h(Control, { entry })]))]) }).mount(root);
 
+  // Hiding Django's focused field during enhancement can send focus back to body.
+  const initialField = document.activeElement === body
+    ? body.querySelector('#login-form [autofocus]')
+    : document.activeElement;
   scan(body);
+  if (managed.has(initialField)) {
+    nextTick(() => {
+      if (document.activeElement === body || document.activeElement === initialField) initialField.focus();
+    });
+  }
   const observer = new MutationObserver(records => {
     const added = new Set();
     const dirty = new Set();

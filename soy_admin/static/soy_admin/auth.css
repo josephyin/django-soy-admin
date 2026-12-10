@@ -1,0 +1,73 @@
+.soy-admin.soy-auth {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100svh;
+    height: auto;
+    padding: 24px 16px;
+}
+
+body.soy-admin.soy-auth #container {
+    box-sizing: border-box;
+    width: min(100%, 26rem);
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: var(--soy-panel-padding);
+    border: 1px solid var(--soy-line);
+    border-radius: var(--soy-panel-radius);
+    background: var(--soy-surface);
+    box-shadow: var(--soy-card-shadow);
+}
+.soy-auth-brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--soy-line);
+}
+#container .soy-auth-brand a:any-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    color: var(--soy-text);
+    font-size: 16px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+}
+.soy-auth .soy-auth-brand :is(img, .soy-icon) {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    stroke: none;
+    color: var(--soy-accent);
+}
+.soy-auth #container #content { width: 100%; padding: 20px 0 0; }
+.soy-auth #content > .clear, .soy-auth #footer:empty { display: none; }
+.soy-auth #content .titles-and-tools { margin: 0 0 18px; }
+.soy-auth #content .titles { align-self: stretch; }
+.soy-auth #login-form { display: grid; gap: 16px; }
+.soy-auth-field { display: grid; gap: 6px; }
+.soy-auth-field > label { color: var(--soy-text); font-weight: 500; }
+.soy-auth-field > :is(input:not([type=checkbox],[type=radio]), select, textarea) { width: 100%; }
+.soy-auth-actions { display: grid; }
+.soy-auth-actions .n-button { box-sizing: border-box; width: 100%; }
+.soy-auth #content .errornote {
+    padding: 10px 12px;
+    border: 1px solid color-mix(in srgb, var(--soy-danger) 26%, transparent);
+    border-radius: var(--soy-radius);
+    background: color-mix(in srgb, var(--soy-danger) 6%, var(--soy-surface));
+    color: var(--soy-danger);
+    font-weight: 500;
+}
+.soy-auth #login-form .errornote, .soy-auth #content .errorlist { margin: 0; }
+.soy-auth .errornote .errorlist { padding: 0; color: inherit; background: transparent; }
+.soy-auth-status { display: flex; align-items: center; gap: 10px; }
+.soy-auth-status .soy-icon { color: light-dark(#237557, #85d5b6); }

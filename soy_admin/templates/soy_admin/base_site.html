@@ -8,12 +8,14 @@
   <link rel="stylesheet" href="{% static 'soy_admin/theme.css' %}" {% csp_nonce_attr %}>
   <link rel="stylesheet" href="{% static 'soy_admin/controls.css' %}" {% csp_nonce_attr %}>
   <link rel="stylesheet" href="{% static 'soy_admin/official.css' %}" {% csp_nonce_attr %}>
-  <link rel="stylesheet" href="{% static 'soy_admin/dialog_cards.css' %}" {% csp_nonce_attr %}>
   <link rel="stylesheet" href="{% static 'soy_admin/official-actions.css' %}" {% csp_nonce_attr %}>
-  {% if has_permission and not is_popup %}
-  <script defer src="{% static 'soy_admin/menu_search.js' %}" {% csp_nonce_attr %}></script>
-  {% endif %}
-  <script defer src="{% static 'soy_admin/shell.js' %}" {% csp_nonce_attr %}></script>
+  {% block soy_workspace_assets %}
+    <link rel="stylesheet" href="{% static 'soy_admin/dialog_cards.css' %}" {% csp_nonce_attr %}>
+    {% if has_permission and not is_popup %}
+    <script defer src="{% static 'soy_admin/menu_search.js' %}" {% csp_nonce_attr %}></script>
+    {% endif %}
+    <script defer src="{% static 'soy_admin/shell.js' %}" {% csp_nonce_attr %}></script>
+  {% endblock %}
   <script defer src="{% static 'soy_admin/naive-controls.js' %}" {% csp_nonce_attr %}></script>
 {% endblock %}
 {% block nav-sidebar %}{% endblock %}

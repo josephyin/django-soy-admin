@@ -1,0 +1,18 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block bodyclass %}{{ block.super }} soy-auth{% endblock %}
+{% block soy_workspace_assets %}
+  <link rel="stylesheet" href="{% static 'soy_admin/auth.css' %}" {% csp_nonce_attr %}>
+{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block header %}
+  <header class="soy-auth-brand">
+    <a href="{% url 'admin:index' %}">
+      {% if soy_logo_url %}<img src="{{ soy_logo_url }}" width="32" height="32" alt="">{% else %}{% include 'soy_admin/icon.html' with name='brand' %}{% endif %}
+      <span>{% firstof soy_brand_title site_header _('Django administration') %}</span>
+    </a>
+    {% include "admin/color_theme_toggle.html" %}
+  </header>
+{% endblock %}

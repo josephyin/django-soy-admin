@@ -108,3 +108,26 @@ class ThemeTests(TestCase):
         self.client.logout()
         self.client.force_login(self.editor)
         self.assertNotEqual(scope(), first)
+
+    def test_auth_pages_share_host_brand_and_return_to_named_site(self):
+        self.client.logout()
+        login_url = reverse("library:login")
+        destination = reverse("library:auth_group_changelist")
+        headers = {"X-Library-Brand": "yes"}
+        self.editor.set_password("test-pass")
+        self.editor.save()
+        credentials = {"username": self.editor.username, "next": destination}
+
+        invalid = self.client.post(login_url, {**credentials, "password": "incorrect"}, headers=headers)
+        self.assertTrue(invalid.context["form"].non_field_errors())
+        self.assertContains(invalid, "Book desk")
+        self.assertContains(invalid, 'name="next" value="%s"' % destination)
+
+        success = self.client.post(login_url, {**credentials, "password": "test-pass"})
+        self.assertRedirects(success, destination)
+        with override("zh-hans"):
+            logout = self.client.post(reverse("library:logout"), headers=headers)
+        self.assertContains(logout, "已退出登录")
+        self.assertContains(logout, 'href="%s"' % login_url)
+        self.assertContains(logout, "/static/books.svg")
+        self.assertNotIn("_auth_user_id", self.client.session)

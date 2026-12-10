@@ -1,0 +1,33 @@
+{% extends "soy_admin/auth_base.html" %}
+{% load i18n %}
+
+{% block title %}{% if form.errors %}{% translate "Error:" %} {% endif %}{{ block.super }}{% endblock %}
+{% block extrastyle %}{{ block.super }}{% csp_nonce_attr form.media %}{% endblock %}
+{% block bodyclass %}{{ block.super }} login{% endblock %}
+{% block content %}
+  {% if user.is_authenticated %}
+    <p class="errornote" role="alert">{% blocktranslate trimmed %}
+      You are authenticated as {{ username }}, but are not authorized to
+      access this page. Would you like to login to a different account?
+    {% endblocktranslate %}</p>
+  {% endif %}
+  <form action="{{ app_path }}" method="post" id="login-form">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="errornote" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+    {% for hidden in form.hidden_fields %}{{ hidden }}{{ hidden.errors }}{% endfor %}
+    {% for field in form.visible_fields %}
+      <div class="soy-auth-field">
+        {{ field.label_tag }}
+        {{ field }}
+        {% if field.help_text %}<div class="help" id="{{ field.auto_id }}_helptext">{{ field.help_text|safe }}</div>{% endif %}
+        {{ field.errors }}
+      </div>
+    {% endfor %}
+    <input type="hidden" name="next" value="{{ next }}">
+    {% url 'admin_password_reset' as password_reset_url %}
+    {% if password_reset_url %}<a href="{{ password_reset_url }}">{% translate 'Forgotten your login credentials?' %}</a>{% endif %}
+    <div class="soy-auth-actions">
+      <button type="submit" class="soy-button soy-button--primary">{% translate 'Log in' %}</button>
+    </div>
+  </form>
+{% endblock %}
