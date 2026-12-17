@@ -22,14 +22,23 @@
             </div>
           {% endif %}
         </div>
-      {% endif %}
-      {% search_form cl %}
-      {% if cl.has_filters %}
         <search id="changelist-filter" aria-labelledby="changelist-filter-header">
           <div class="soy-filter-fields">
-            {% for spec in cl.filter_specs %}{% admin_list_filter cl spec %}{% endfor %}
+            {% search_form cl %}
+            {% for spec in cl.filter_specs %}
+              {% if forloop.last and cl.search_fields %}
+                <div class="soy-filter-last">
+                  {% admin_list_filter cl spec %}
+                  <button type="submit" form="changelist-search" class="soy-button soy-button--primary">{% translate 'Search' %}</button>
+                </div>
+              {% else %}
+                {% admin_list_filter cl spec %}
+              {% endif %}
+            {% endfor %}
           </div>
         </search>
+      {% else %}
+        {% search_form cl %}
       {% endif %}
     </div>
   {% endif %}

@@ -1,6 +1,7 @@
 from urllib.parse import urlsplit
 
 from django import template
+from django.contrib.admin.filters import DateFieldListFilter
 from django.contrib.admin.views.main import SEARCH_VAR
 from django.utils.crypto import salted_hmac
 
@@ -11,6 +12,28 @@ register = template.Library()
 def soy_unfiltered_url(cl):
     # Keep popup targeting and ordering when returning to the complete list.
     return cl.get_query_string(remove=[*cl.get_filters_params(), SEARCH_VAR])
+
+
+@register.simple_tag
+def soy_filter_choices(spec, choices):
+    # A bookmarked date range may no longer match Django's relative presets.
+    if not isinstance(spec, DateFieldListFilter) or any(choice["selected"] for choice in choices):
+        return choices
+
+    bounds = []
+    for lookup, symbol in (("gte", "≥"), ("gt", ">"), ("lt", "<"), ("lte", "≤")):
+        value = spec.date_params.get(spec.field_generic + lookup)
+        if value:
+            bounds.append(f"{symbol} {value}")
+    if not bounds:
+        return choices
+
+    return [*choices, {
+        "selected": True,
+        "display": " · ".join(bounds),
+        "query_string": "?" + spec.request.GET.urlencode(),
+    }]
+
 
 MENU_ICONS = frozenset("""
     home folder list person group mail confirmation_number extension folder_open widgets

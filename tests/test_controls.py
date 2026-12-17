@@ -56,6 +56,16 @@ class NativeControlTests(TestCase):
         self.assertContains(response, 'name="index"')
         self.assertContains(response, 'class="action-counter"')
 
+    def test_custom_date_bounds_are_visible_and_reset_independently(self):
+        url = reverse("library:auth_user_changelist")
+        with patch.object(site.get_model_admin(User), "list_filter", ["date_joined"]):
+            response = self.client.get(url, {
+                "date_joined__gte": "2021-02-01T00:00:00Z", "date_joined__lt": "2021-03-01T00:00:00Z", "q": "operator",
+            })
+        self.assertContains(response, '<span>≥ 2021-02-01T00:00:00Z · &lt; 2021-03-01T00:00:00Z</span>')
+        self.assertContains(response, 'href="?q=operator">Any date</a>')
+        self.assertContains(response, 'aria-current="true"', count=1)
+
     def test_no_results_message_and_recovery(self):
         response = self.client.get(self.url, {"q": "unmatched"})
         self.assertContains(response, "No results found.")

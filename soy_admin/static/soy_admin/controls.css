@@ -120,18 +120,16 @@
 /* Native ModelAdmin filters and keyword search share one surface. */
 .soy-admin #changelist .soy-query-panel {
     box-sizing: border-box; min-width: 0;
-    display: grid; grid-template-columns: minmax(min(100%, 16rem), .9fr) minmax(0, 1.4fr);
-    align-items: end; gap: 18px 28px;
+    container-type: inline-size;
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px;
     padding: var(--soy-panel-padding); border: 1px solid var(--soy-line);
     border-radius: var(--soy-panel-radius); background: var(--soy-surface); box-shadow: var(--soy-card-shadow);
 }
-.soy-admin #changelist .soy-query-panel > :only-child,
-.soy-admin #changelist .soy-query-panel > :first-child + search { grid-column: 1 / -1; }
 .soy-admin #changelist .soy-query-panel :is(#toolbar,#changelist-filter) {
     margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none;
 }
 .soy-query-heading {
-    grid-column: 1/-1; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
 }
 .soy-admin #changelist .soy-query-heading h2 { font-size: 15px; color: var(--soy-text); margin: 0; padding: 0; background: none; }
 .soy-query-heading #changelist-filter-extra-actions { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -139,9 +137,6 @@
     padding: 4px 9px; border-radius: 5px; text-decoration: none; background: var(--soy-subtle);
 }
 .soy-admin #changelist .soy-query-panel #changelist-filter-extra-actions a:hover { background: var(--soy-active); }
-@media (max-width: 1060px) {
-    .soy-admin #changelist .soy-query-panel { grid-template-columns: minmax(0,1fr); }
-}
 
 /* Django reserves horizontal space for its sidebar whenever a filter exists. */
 .soy-admin #changelist .changelist-form-container:has(#changelist-filter) > div {
@@ -157,12 +152,26 @@
 }
 .soy-admin #changelist-filter-extra-actions a { color: var(--soy-accent-text); font-size: .8125rem; }
 .soy-filter-fields {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.5rem), 1fr));
-    gap: 16px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
     align-items: start;
 }
-.soy-admin #changelist-filter .soy-filter-control { display: grid; gap: 7px; }
+.soy-filter-fields > * { flex: 1 1 9rem; min-width: 0; }
+.soy-filter-fields > #toolbar { flex: 1.6 1 15rem; }
+/* Keep the last filter and submit action together when the row wraps. */
+.soy-filter-fields > .soy-filter-last {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 16px;
+    flex-basis: 14rem;
+}
+.soy-filter-last > .soy-button { min-height: var(--soy-control-height); }
+@container (max-width: 21rem) {
+    .soy-filter-fields > .soy-filter-last { grid-template-columns: minmax(0, 1fr); }
+    .soy-filter-last > :is(.soy-button, .soy-ui-action) { justify-self: end; }
+}
 .soy-admin #changelist-filter .soy-filter-picker { position: relative; min-width: 0; }
 .soy-admin #changelist-filter .soy-filter-picker summary {
     display: grid;
@@ -174,12 +183,6 @@
     line-height: 1.5;
 }
 .soy-admin #changelist-filter .soy-filter-picker summary::before { content: none; }
-.soy-filter-label,
-.soy-admin #soy-list-search-label {
-    font-size: .8125rem;
-    font-weight: 600;
-    color: var(--soy-text);
-}
 .soy-admin #changelist-filter .soy-filter-label { display: block; }
 .soy-admin #changelist-filter .soy-filter-value {
     box-sizing: border-box;
@@ -231,16 +234,15 @@
 .soy-admin #changelist-filter .soy-filter-picker li a:hover { background: var(--soy-subtle); }
 .soy-admin #changelist-filter .soy-filter-picker li.selected a { color: var(--soy-accent-text); background: var(--soy-active); font-weight: 600; }
 
-/* The stock search form and result table are two parts of one card. */
-.soy-admin #toolbar.soy-list-search {
-    padding: var(--soy-panel-padding);
-    margin-bottom: 0;
-    border-end-start-radius: 0;
-    border-end-end-radius: 0;
-    border-bottom: 0;
+/* Search-only pages keep the button next to the keyword field. */
+.soy-admin #toolbar #changelist-search {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: end;
+    gap: 7px 10px;
 }
-.soy-admin #toolbar #changelist-search { display: flex; align-items: end; gap: 10px; }
-.soy-admin #changelist-search .soy-search-control { display: grid; gap: 7px; flex: 1 1 14rem; max-width: 32rem; min-width: 0; }
+.soy-admin .soy-query-panel > #toolbar #changelist-search { grid-template-columns: minmax(0, 1fr) auto; max-width: 38rem; }
+.soy-admin #changelist-search .soy-search-control { display: grid; gap: 7px; min-width: 0; }
 .soy-search-input { position: relative; min-width: 0; }
 .soy-search-input .soy-icon {
     position: absolute;
@@ -269,8 +271,9 @@
     font-weight: 600;
 }
 .soy-admin #toolbar #changelist-search input[type=submit]:hover { background: var(--button-hover-bg); }
-.soy-admin #changelist-search .help { margin: 0; flex: 1 0 100%; max-width: none; }
-.soy-result-count { align-self: end; line-height: var(--soy-control-height); color: var(--soy-muted); font-size: .8125rem; }
+.soy-admin #changelist-search :is(.help, .soy-result-count) { grid-column: 1 / -1; margin: 0; line-height: 1.5; }
+.soy-result-count { color: var(--soy-muted); font-size: .8125rem; }
+.soy-admin #changelist-filter .soy-result-count a { display: inline; color: var(--soy-accent-text); }
 .soy-admin #changelist-form { padding: var(--soy-panel-padding); }
 .soy-admin .soy-list-search ~ #changelist-form { border-start-start-radius: 0; border-start-end-radius: 0; }
 .soy-admin #changelist .toplinks { padding: 12px var(--soy-panel-padding); margin: 0; background: var(--soy-surface); }
@@ -508,13 +511,20 @@
 }
 @media (max-width: 767px) {
     .soy-admin:is(.change-list, .change-form) .titles-and-tools { align-items: flex-start; }
-    .soy-filter-fields { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 12px; }
-    .soy-admin #changelist-search .soy-search-control { flex-basis: min(12rem, 55%); }
-    .soy-result-count { flex-basis: 100%; line-height: 1.5; }
     .soy-admin .actions label { flex: 1 1 12rem; }
     .soy-admin .actions select { flex: 1; width: auto; }
     .soy-admin .actions .action-counter { margin: 0; }
     .soy-admin.change-form .aligned .form-row > div { box-sizing: border-box; width: 100%; }
     .soy-admin .submit-row a.deletelink { margin: 0; }
 }
+}
+
+/* The filter label also appears inside the mounted Naive UI control. */
+.soy-admin #changelist-filter .soy-filter-label,
+.soy-admin #soy-list-search-label {
+    font-size: .8125rem;
+    line-height: 1.5;
+    font-weight: 600;
+    color: var(--soy-text);
+    overflow-wrap: anywhere;
 }
