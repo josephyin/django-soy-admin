@@ -12,11 +12,10 @@
       {% if cl.has_filters %}
         <div class="soy-query-heading">
           <h2 id="changelist-filter-header">{% translate 'Filter' %}</h2>
-          {% if cl.is_facets_optional or cl.has_active_filters %}
+          {% if cl.is_facets_optional and cl.add_facets or cl.has_active_filters %}
             <div id="changelist-filter-extra-actions">
-              {% if cl.is_facets_optional %}
-                {% if cl.add_facets %}<a href="{{ cl.remove_facet_link }}">{% translate 'Hide counts' %}</a>
-                {% else %}<a href="{{ cl.add_facet_link }}">{% translate 'Show counts' %}</a>{% endif %}
+              {% if cl.is_facets_optional and cl.add_facets %}
+                <a href="{{ cl.remove_facet_link }}">{% translate 'Hide counts' %}</a>
               {% endif %}
               {% if cl.has_active_filters %}<a href="{{ cl.clear_all_filters_qs }}">{% translate 'Clear all filters' %}</a>{% endif %}
             </div>

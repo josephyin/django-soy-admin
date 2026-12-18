@@ -45,6 +45,14 @@ class NativeControlTests(TestCase):
         self.assertNotContains(home, "data-soy-search-input")
         self.assertContains(home, 'id="soy-search-open"', count=1)
 
+    def test_optional_counts_are_hidden_but_filters_can_still_be_cleared(self):
+        with patch.object(site.get_model_admin(Group), "list_filter", ["permissions"]):
+            initial = self.client.get(self.url)
+            filtered = self.client.get(self.url, {"permissions__id__exact": self.permissions[0].pk})
+        self.assertNotContains(initial, 'id="changelist-filter-extra-actions"')
+        self.assertNotContains(filtered, "Show counts")
+        self.assertContains(filtered, "Clear all filters")
+
     def test_facet_and_pagination_links_keep_django_query_strings(self):
         model_admin = site.get_model_admin(Group)
         with patch.multiple(model_admin, list_filter=["permissions"], list_per_page=1):

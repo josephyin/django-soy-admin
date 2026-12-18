@@ -304,6 +304,13 @@
     color: var(--soy-text);
     font-weight: 600;
 }
+/* Keep Django's text label and the enhanced action select on one line. */
+.soy-admin #changelist .actions > label:has(> select[name="action"]) {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    width: min(100%, 17rem);
+}
+.soy-admin #changelist .actions > .soy-ui-action { flex: none; }
 .soy-admin .actions select {
     min-height: var(--soy-control-height);
     min-width: 0;
@@ -512,6 +519,7 @@
 @media (max-width: 767px) {
     .soy-admin:is(.change-list, .change-form) .titles-and-tools { align-items: flex-start; }
     .soy-admin .actions label { flex: 1 1 12rem; }
+    .soy-admin #changelist .actions > label:has(> select[name="action"]) { flex: 1 1 9rem; }
     .soy-admin .actions select { flex: 1; width: auto; }
     .soy-admin .actions .action-counter { margin: 0; }
     .soy-admin.change-form .aligned .form-row > div { box-sizing: border-box; width: 100%; }
